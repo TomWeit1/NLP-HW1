@@ -14,15 +14,17 @@ def softmax(x):
     orig_shape = x.shape
 
     if len(x.shape) > 1:
-        # Matrix
-        ### YOUR CODE HERE
-        raise NotImplementedError
-        ### END YOUR CODE
+        x_max = np.max(x, axis=1, keepdims=True)
+        x = x - x_max
+        x_exp = np.exp(x)
+        x_sum = np.sum(x_exp, axis=1, keepdims=True)
+        x = x_exp / x_sum
     else:
-        # Vector
-        ### YOUR CODE HERE
-        raise NotImplementedError
-        ### END YOUR CODE
+        x_max = np.max(x)
+        x = x - x_max
+        x_exp = np.exp(x)
+        x_sum = np.sum(x_exp)
+        x = x_exp / x_sum
 
     assert x.shape == orig_shape
     return x
